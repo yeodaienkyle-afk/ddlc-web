@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old versions - Doki Doki Literature Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0f0f12;--card:#1a1a20;--line:#2c2c34;--text:#eaeaf0;--muted:#9a9aa6;--accent:#e05a8a}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#221826 0%,var(--bg) 55%);color:var(--text);font-family:Montserrat,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 28px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  h1{margin:0 0 6px;font-size:26px;font-weight:700;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 22px;line-height:1.5}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  a.btn,button.btn{appearance:none;cursor:pointer;border-radius:10px;padding:12px 18px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;text-decoration:none;border:1px solid var(--line);color:var(--text);background:#22222a;transition:.15s}
+  a.btn:hover,button.btn:hover{background:#2a2a34;border-color:#3d3d48}
+  .primary{background:linear-gradient(135deg,#e05a8a,#b13d6b);border-color:transparent;color:#fff}
+  .primary:hover{filter:brightness(1.08);background:linear-gradient(135deg,#e05a8a,#b13d6b)}
+  .files{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .files h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .file{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;color:#c7c7d2;border-bottom:1px dashed #26262e}
+  .file:last-child{border-bottom:0}
+  .file a{color:#9fc7ff;text-decoration:none}
+  .file a:hover{text-decoration:underline}
+  .status{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
+  .back{display:inline-block;margin-top:22px;color:var(--muted);text-decoration:none;font-size:13px}
+  .back:hover{color:var(--text)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Old versions</h1>
+    <p class="sub">You are viewing the previous build. The current version is what loads by default on the main page.</p>
+    <div class="row">
+      <button class="btn primary" id="dl">Download old build</button>
+      <a class="btn" href="../">Back to current version</a>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="files">
+      <h2>Old build files</h2>
+      <div class="file"><span>part1</span><a href="part1" download>download</a></div>
+      <div class="file"><span>part2</span><a href="part2" download>download</a></div>
+      <div class="file"><span>part3</span><a href="part3" download>download</a></div>
+      <div class="file"><span>part4</span><a href="part4" download>download</a></div>
+    </div>
+    <a class="back" href="../">&larr; Back to the game</a>
+  </main>
+<script>
+const parts=["part1","part2","part3","part4"];
+const statusEl=document.getElementById("status");
+document.getElementById("dl").addEventListener("click",async()=>{
+  try{
+    statusEl.textContent="Combining old build...";
+    const chunks=[];
+    for(const p of parts){
+      const r=await fetch(p,{cache:"no-store"});
+      if(!r.ok) throw new Error(p+" -> "+r.status);
+      chunks.push(new Uint8Array(await r.arrayBuffer()));
+    }
+    const blob=new Blob(chunks,{type:"application/zip"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download="game-old.zip";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    statusEl.textContent="Download started: game-old.zip";
+  }catch(e){statusEl.textContent="Could not combine files: "+e.message;}
+});
+</script>
+</body>
+</html>
