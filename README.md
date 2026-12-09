@@ -15,3 +15,8 @@ Also not sure if this is TOS, but I don't think anyone really cares that much an
 
 This is a Doki Doki Literature Club fan game that is not affiliated with Team Salvato. It is designed to be played only after the official game has been completed. You can download Doki Doki Literature Club at: http://ddlc.moe
 lightened version made sfw (safe for work) to fit more audience groups
+
+## Versions
+
+- **Default (current):** the game at the top level (`game.zip`) is the current PG-13 build.
+- **Old versions:** the previous build is grouped in the [`old/`](old/) folder and is hidden from the default page. Press the **Old versions** button on the game screen to open it.
