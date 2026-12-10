@@ -23,6 +23,6 @@ lightened version made sfw (safe for work) to fit more audience groups
 
 ## Downloads
 
-- **Current build:** [`game.zip`](game.zip) (what the site loads by default).
-- **v27-expansion:** [`v27-expansion.zip`](v27-expansion.zip) - v27 base with the full PG-13 pass and the Monika festival route (separate download; v27 is left untouched).
-- **Old versions:** [`old/`](old/)
+- **Current build:** [`game.zip`](game.zip) - v27-expansion: v27 base with the full PG-13 pass, the Monika festival route and the MAS ending. This is what the site loads by default.
+- **Previous (v27):** [`old/game-v27.zip`](old/game-v27.zip)
+- **Older builds:** [`old/`](old/)
