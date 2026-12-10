@@ -20,3 +20,9 @@ lightened version made sfw (safe for work) to fit more audience groups
 
 - **Default (current):** the game at the top level (`game.zip`) is the current PG-13 build.
 - **Old versions:** the previous build is grouped in the [`old/`](old/) folder and is hidden from the default page. Press the **Old versions** button on the game screen to open it.
+
+## Downloads
+
+- **Current build:** [`game.zip`](game.zip) (what the site loads by default).
+- **v27-expansion:** [`v27-expansion.zip`](v27-expansion.zip) - v27 base with the full PG-13 pass and the Monika festival route (separate download; v27 is left untouched).
+- **Old versions:** [`old/`](old/)
