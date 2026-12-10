@@ -224,6 +224,22 @@
             #intro-text {
                 max-width: 90%;
             }
+
+            .launch-option {
+                font-family: Montserrat, sans-serif;
+                font-size: 1.25rem;
+                font-weight: 600;
+                letter-spacing: .3px;
+                color: #fff;
+                background: linear-gradient(135deg, #e05a8a, #b13d6b);
+                border: 0;
+                border-radius: 10px;
+                padding: 14px 34px;
+                cursor: pointer;
+                box-shadow: 0 10px 30px rgba(224, 90, 138, .25);
+                transition: transform .12s ease, filter .12s ease;
+            }
+            .launch-option:hover { filter: brightness(1.08); transform: translateY(-1px); }
         </style>
     </head>
 
@@ -240,7 +256,10 @@
             </div>
         </div>
         <div class="flex-centered" id="intro-text">
-            <h1 class="largest-text">Click anywhere to initialize game.</h1>
+            <h1 class="largest-text" style="font-size:2.6rem;margin-bottom:2px;">Doki Doki Literature Club!</h1>
+            <p style="color:#cfcfd6;font-size:1rem;margin:0 0 22px;">Choose a version to launch</p>
+            <button class="launch-option" type="button">v27-expansion</button>
+            <p style="color:#8f8f9a;font-size:.8rem;margin-top:18px;">Or click anywhere to launch the default build.</p>
             <p class="disclaimer">DDLC is NOT our property in anyway and shall all the rights of the presented IP belong to Team Salvato. This content knowingly violates Team Salvato's official IP guidelines, though we do not condone any further violation of such guidelines. Sorry not sorry.</p>
         </div>
         <div id=ContextContainer><a id=ContextButton>≡</a><br>
